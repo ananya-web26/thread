@@ -162,7 +162,6 @@ Authentication, collections, search and links will add more endpoints.
 | ODM | Mongoose |
 | API style | REST |
 | Version control | Git, GitHub |
-| Containers | Docker, Docker Compose |
 | Deployment | To be decided |
 
 ## Project Structure
@@ -237,7 +236,6 @@ Thread is built in phases. Each phase adds new concepts on top of the previous o
 4. **Frontend**: React with TypeScript, Tailwind CSS, layout and navigation, reusable components, note editor, dashboard.
 5. **Authentication**: registration and login, secure password storage, protected routes, per-user data.
 6. **Knowledge features**: tags, collections, search and filtering, note-to-note links, backlinks and related notes.
-7. **Docker**: images, containers and volumes, Dockerfiles, Docker Compose.
 8. **Testing and deployment**: tests, edge cases, production configuration, deployment, setup documentation.
 9. **Advanced**: interactive knowledge graph, better search, performance and UI polish, optional AI-powered features.
 
@@ -253,7 +251,6 @@ Thread is also a practical learning journey:
 - Database modeling and indexing
 - Authentication and authorization
 - Environment variables and configuration
-- Docker and containerization
 - Deployment
 - Error handling and debugging
 - Git workflows and documentation
