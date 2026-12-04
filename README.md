@@ -12,25 +12,6 @@
 
 ---
 
-## Table of Contents
-
-1. [About](#about)
-2. [The Core Idea](#the-core-idea)
-3. [Key Concepts](#key-concepts)
-4. [How a User Uses Thread](#how-a-user-uses-thread)
-5. [Features](#features)
-6. [How It Works](#how-it-works)
-7. [Data Model](#data-model)
-8. [API Overview](#api-overview)
-9. [Tech Stack](#tech-stack)
-10. [Project Structure](#project-structure)
-11. [Getting Started](#getting-started)
-12. [Roadmap](#roadmap)
-13. [Learning Goals](#learning-goals)
-14. [Development Philosophy](#development-philosophy)
-
----
-
 ## About
 
 We consume information every day: articles, videos, tutorials, documentation, conversations and random ideas. That information usually ends up scattered across browser bookmarks, notes apps, documents and forgotten tabs.
