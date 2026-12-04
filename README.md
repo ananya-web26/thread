@@ -106,7 +106,7 @@ Note {
   title: string;        // required
   content: string;
   tags: string[];
-  links: string[];      // ids of related notes
+  links: string[];      // ids of related notes; connections are reciprocal
   createdAt: Date;
   updatedAt: Date;
 }
@@ -128,10 +128,11 @@ REST API under `/api`:
 | POST | `/api/notes` | Create a note |
 | GET | `/api/notes` | List notes |
 | GET | `/api/notes/:id` | Get one note |
-| PUT | `/api/notes/:id` | Update a note |
+| PATCH | `/api/notes/:id` | Update a note |
+| PATCH | `/api/notes/:id/links` | Set reciprocal links to other notes |
 | DELETE | `/api/notes/:id` | Delete a note |
 
-Authentication, collections, search and links will add more endpoints.
+Authentication, collections and semantic search will add more endpoints.
 
 ## Tech Stack
 
@@ -142,6 +143,7 @@ Authentication, collections, search and links will add more endpoints.
 | Database | MongoDB |
 | ODM | Mongoose |
 | API style | REST |
+| Graph visualization | react-force-graph-2d |
 | Version control | Git, GitHub |
 | Deployment | To be decided |
 
