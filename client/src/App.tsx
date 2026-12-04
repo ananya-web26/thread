@@ -13,7 +13,14 @@ import {
   updateNote,
   updateNoteLinks,
 } from "./api/notes";
+import {
+  getApiErrorMessage,
+  getCurrentUser,
+  logout,
+} from "./api/auth";
+import { AuthScreen } from "./components/AuthScreen";
 import type { Note } from "./types/note";
+import type { AuthUser } from "./types/auth";
 import "./App.css";
 
 const NoteGraph = lazy(() =>
@@ -34,6 +41,9 @@ function parseTags(value: FormDataEntryValue | null): string[] {
 }
 
 function App() {
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [authError, setAuthError] = useState("");
   const [notes, setNotes] = useState<Note[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -49,6 +59,7 @@ function App() {
   const [notesView, setNotesView] = useState<"list" | "graph">("graph");
   const [selectedGraphNoteId, setSelectedGraphNoteId] = useState<string | null>(null);
   const [showComposer, setShowComposer] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   const availableTags = useMemo(
     () => [...new Set(notes.flatMap((note) => note.tags))].sort((a, b) => a.localeCompare(b)),
@@ -73,6 +84,35 @@ function App() {
   useEffect(() => {
     let cancelled = false;
 
+    getCurrentUser()
+      .then((currentUser) => {
+        if (!cancelled) setUser(currentUser);
+      })
+      .catch((error: unknown) => {
+        console.error("Could not check the current session:", error);
+        if (!cancelled) {
+          setAuthError(
+            getApiErrorMessage(
+              error,
+              "Could not connect to Thread. Check that the server is running."
+            )
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setCheckingAuth(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!user) return;
+
+    let cancelled = false;
+
     getNotes()
       .then((loadedNotes) => {
         if (!cancelled) setNotes(loadedNotes);
@@ -88,7 +128,27 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [user]);
+
+  async function handleLogout() {
+    setSigningOut(true);
+    setNoteActionError("");
+    try {
+      await logout();
+      setUser(null);
+      setNotes([]);
+      setLoading(true);
+      setLoadError("");
+      setSelectedGraphNoteId(null);
+    } catch (error: unknown) {
+      console.error("Could not sign out:", error);
+      setNoteActionError(
+        getApiErrorMessage(error, "Could not sign out. Please try again.")
+      );
+    } finally {
+      setSigningOut(false);
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -220,6 +280,18 @@ function App() {
     }
   }
 
+  if (checkingAuth) {
+    return (
+      <main className="auth-page">
+        <p className="state-message">Checking your account...</p>
+      </main>
+    );
+  }
+
+  if (!user) {
+    return <AuthScreen initialError={authError} onAuthenticated={setUser} />;
+  }
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -331,6 +403,17 @@ function App() {
             <span aria-hidden="true">+</span>
             New note
           </button>
+          <div className="user-controls">
+            <span className="user-email">{user.email}</span>
+            <button
+              className="logout-button"
+              type="button"
+              onClick={handleLogout}
+              disabled={signingOut}
+            >
+              {signingOut ? "Signing out..." : "Sign out"}
+            </button>
+          </div>
         </header>
 
         <section className="workspace-content" aria-labelledby="page-title">

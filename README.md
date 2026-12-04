@@ -4,15 +4,18 @@ Thread is a personal knowledge garden for saving notes, organizing them with tag
 
 ## Features
 
+- Private accounts with email and password
 - Create, edit, search, filter, and delete notes
 - Connect related notes
 - Browse notes as a list or interactive graph
+- Assigns existing local notes to the first account registered
 
 ## Tech stack
 
 - Client: React, TypeScript, Vite
 - Server: Node.js, Express, TypeScript
 - Database: MongoDB with Mongoose
+- Authentication: password hashing and HTTP-only JWT cookies (Secure in production)
 - Graph: `react-force-graph-2d`
 
 ## Run locally
@@ -26,42 +29,34 @@ git clone https://github.com/ananya-web26/thread.git
 cd thread
 ```
 
-In the first terminal, install and start the server:
+### Start the server
 
 ```bash
 cd server
 npm install
+cp -n .env.example .env
 ```
 
-Create `server/.env`:
+Generate a signing secret:
 
-```env
-MONGO_URI=mongodb://127.0.0.1:27017/thread
-PORT=5001
+```bash
+openssl rand -base64 32
 ```
 
-Then run:
+Put the generated value in `server/.env` as `JWT_SECRET`. Then run:
 
 ```bash
 npm run dev
 ```
 
-In a second terminal, install and start the client:
+### Start the client
+
+In a second terminal, from the repository root:
 
 ```bash
 cd client
 npm install
-```
-
-Create `client/.env`:
-
-```env
-VITE_API_URL=http://localhost:5001/api
-```
-
-Then run:
-
-```bash
+cp -n .env.example .env
 npm run dev
 ```
 
@@ -80,10 +75,14 @@ All endpoints are under `/api`.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
+| POST | `/auth/register` | Create an account |
+| POST | `/auth/login` | Sign in |
+| GET | `/auth/me` | Get the signed-in account |
+| POST | `/auth/logout` | Sign out |
 | GET | `/health` | Check server health |
-| GET | `/notes` | List notes; optional `?tag=tag-name` filter |
-| GET | `/notes/:id` | Get a note |
+| GET | `/notes` | List your notes; optional `?tag=tag-name` filter |
+| GET | `/notes/:id` | Get one of your notes |
 | POST | `/notes` | Create a note |
-| PATCH | `/notes/:id` | Update a note |
-| PATCH | `/notes/:id/links` | Set reciprocal note links |
-| DELETE | `/notes/:id` | Delete a note |
+| PATCH | `/notes/:id` | Update one of your notes |
+| PATCH | `/notes/:id/links` | Set links between your notes |
+| DELETE | `/notes/:id` | Delete one of your notes |

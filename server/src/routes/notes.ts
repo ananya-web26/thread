@@ -1,14 +1,25 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import mongoose from "mongoose";
 import Note from "../models/Note.js";
 
 const router = Router();
 
+function getUserId(req: Request, res: Response): string | null {
+  if (!req.authUserId) {
+    res.status(401).json({ message: "Authentication required" });
+    return null;
+  }
+  return req.authUserId;
+}
+
 // CREATE  POST /api/notes
 router.post("/", async (req, res) => {
+  const userId = getUserId(req, res);
+  if (!userId) return;
+
   try {
     const { title, content, tags } = req.body;
-    const note = await Note.create({ title, content, tags });
+    const note = await Note.create({ title, content, tags, owner: userId });
     res.status(201).json(note);
   } catch (err) {
     res.status(400).json({ message: "Could not create note. Is the title set?" });
@@ -17,8 +28,12 @@ router.post("/", async (req, res) => {
 
 // READ ALL  GET /api/notes   (optional filter: ?tag=java)
 router.get("/", async (req, res) => {
+  const userId = getUserId(req, res);
+  if (!userId) return;
+
   try {
-    const filter = req.query.tag ? { tags: String(req.query.tag) } : {};
+    const filter: { owner: string; tags?: string } = { owner: userId };
+    if (req.query.tag) filter.tags = String(req.query.tag);
     const notes = await Note.find(filter).sort({ createdAt: -1 });
     res.json(notes);
   } catch (err) {
@@ -28,12 +43,15 @@ router.get("/", async (req, res) => {
 
 // READ ONE  GET /api/notes/:id
 router.get("/:id", async (req, res) => {
+  const userId = getUserId(req, res);
+  if (!userId) return;
+
   try {
     const { id } = req.params;
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({ message: "Invalid note id" });
     }
-    const note = await Note.findById(id);
+    const note = await Note.findOne({ _id: id, owner: userId });
     if (!note) {
       return res.status(404).json({ message: "Note not found" });
     }
@@ -45,14 +63,17 @@ router.get("/:id", async (req, res) => {
 
 // UPDATE  PATCH /api/notes/:id
 router.patch("/:id", async (req, res) => {
+  const userId = getUserId(req, res);
+  if (!userId) return;
+
   try {
     const { id } = req.params;
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({ message: "Invalid note id" });
     }
     const { title, content, tags } = req.body;
-    const note = await Note.findByIdAndUpdate(
-      id,
+    const note = await Note.findOneAndUpdate(
+      { _id: id, owner: userId },
       { title, content, tags },
       { new: true, runValidators: true } // return the updated note, obey schema rules
     );
@@ -67,6 +88,9 @@ router.patch("/:id", async (req, res) => {
 
 // PATCH /api/notes/:id/links
 router.patch("/:id/links", async (req, res) => {
+  const userId = getUserId(req, res);
+  if (!userId) return;
+
   try {
     const { id } = req.params;
     const links: unknown = req.body?.links;
@@ -95,12 +119,15 @@ router.patch("/:id/links", async (req, res) => {
       return res.status(400).json({ message: "A note cannot link to itself" });
     }
 
-    const note = await Note.findById(noteId).select("links");
+    const note = await Note.findOne({ _id: noteId, owner: userId }).select("links");
     if (!note) {
       return res.status(404).json({ message: "Note not found" });
     }
 
-    const existingLinkedNotes = await Note.find({ _id: { $in: uniqueLinkIds } }).select("_id");
+    const existingLinkedNotes = await Note.find({
+      _id: { $in: uniqueLinkIds },
+      owner: userId,
+    }).select("_id");
     if (existingLinkedNotes.length !== uniqueLinkIds.length) {
       return res.status(400).json({ message: "One or more linked notes do not exist" });
     }
@@ -112,22 +139,25 @@ router.patch("/:id/links", async (req, res) => {
     const removedLinks = previousLinkIds.filter((linkId) => !nextLinks.has(linkId));
 
     await Promise.all([
-      Note.updateOne({ _id: noteId }, { $set: { links: uniqueLinkIds } }).exec(),
+      Note.updateOne(
+        { _id: noteId, owner: userId },
+        { $set: { links: uniqueLinkIds } }
+      ).exec(),
       ...addedLinks.map((linkId) =>
         Note.updateOne(
-          { _id: linkId },
+          { _id: linkId, owner: userId },
           { $addToSet: { links: normalizedNoteId } }
         ).exec()
       ),
       ...removedLinks.map((linkId) =>
         Note.updateOne(
-          { _id: linkId },
+          { _id: linkId, owner: userId },
           { $pull: { links: normalizedNoteId } }
         ).exec()
       ),
     ]);
 
-    const updatedNote = await Note.findById(noteId);
+    const updatedNote = await Note.findOne({ _id: noteId, owner: userId });
     if (!updatedNote) {
       return res.status(404).json({ message: "Note not found" });
     }
@@ -140,17 +170,20 @@ router.patch("/:id/links", async (req, res) => {
 
 // DELETE  DELETE /api/notes/:id
 router.delete("/:id", async (req, res) => {
+  const userId = getUserId(req, res);
+  if (!userId) return;
+
   try {
     const { id } = req.params;
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({ message: "Invalid note id" });
     }
-    const note = await Note.findByIdAndDelete(id);
+    const note = await Note.findOneAndDelete({ _id: id, owner: userId });
     if (!note) {
       return res.status(404).json({ message: "Note not found" });
     }
     await Note.updateMany(
-      { links: new mongoose.Types.ObjectId(id) },
+      { owner: userId, links: new mongoose.Types.ObjectId(id) },
       { $pull: { links: new mongoose.Types.ObjectId(id) } }
     );
     res.status(204).send();
