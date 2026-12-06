@@ -1,6 +1,7 @@
 import { useMemo, useRef } from "react";
 import ForceGraph2D, { type ForceGraphMethods } from "react-force-graph-2d";
 import type { Note } from "../types/note";
+import { getTagColor } from "../utils/tagColors";
 
 interface NoteGraphProps {
   notes: Note[];
@@ -47,7 +48,7 @@ export function NoteGraph({
         <ForceGraph2D
           ref={graphRef}
           graphData={graphData}
-          backgroundColor="#0e1415"
+          backgroundColor="#0b0b10"
           nodeCanvasObjectMode={() => "replace"}
           nodeCanvasObject={(node, context, globalScale) => {
             if (node.x === undefined || node.y === undefined) return;
@@ -75,7 +76,7 @@ export function NoteGraph({
           }}
           nodeLabel={(node) => node.title}
           nodeRelSize={5}
-          linkColor={() => "rgba(110, 190, 151, 0.48)"}
+          linkColor={() => "rgba(125, 211, 252, 0.48)"}
           linkWidth={1.25}
           cooldownTicks={100}
           onEngineStop={() => graphRef.current?.zoomToFit(500, 140)}
@@ -120,32 +121,42 @@ function drawNoteNode(
 
   context.save();
   context.beginPath();
-  context.roundRect(left, top, width, height, radius);
-  context.fillStyle = selected ? "#1b2b26" : "#151d1e";
+  context.roundRect(left, top, width, height, radius);  context.fillStyle = selected ? "#1d2115" : "#14141c";;
   context.fill();
-  context.strokeStyle = selected ? "#79d5b0" : "#344345";
+  context.strokeStyle = selected ? "#c6ff3d" : "#25253a";
   context.lineWidth = (selected ? 1.5 : 1) / scale;
   context.stroke();
   context.beginPath();
   context.moveTo(left + radius, top + 1 / scale);
   context.lineTo(left + radius, top + height - 1 / scale);
-  context.strokeStyle = selected ? "#92e5bf" : "#68b58f";
+  context.strokeStyle = selected ? "#c6ff3d" : "#ff4fa3";
   context.lineWidth = 2 / scale;
   context.stroke();
 
   context.textAlign = "left";
   context.textBaseline = "middle";
-  context.fillStyle = "#e3ebe6";
+  context.fillStyle = "#f4f4fa";
   context.font = `600 ${12 / scale}px system-ui, sans-serif`;
   context.fillText(title, left + 13 / scale, y - 7 / scale, width - 24 / scale);
 
-  context.fillStyle = "#91a39a";
   context.font = `${9 / scale}px system-ui, sans-serif`;
-  context.fillText(
-    tags.slice(0, 2).map((tag) => `#${tag}`).join("  ") || "No tags yet",
-    left + 13 / scale,
-    y + 13 / scale,
-    width - 24 / scale
-  );
+  const visibleTags = tags.slice(0, 2);
+  if (visibleTags.length === 0) {
+    context.fillStyle = "#91a39a";
+    context.fillText("No tags yet", left + 13 / scale, y + 13 / scale);
+  } else {
+    let tagX = left + 13 / scale;
+    for (const tag of visibleTags) {
+      const color = getTagColor(tag);
+      context.beginPath();
+      context.arc(tagX + 3 / scale, y + 12.5 / scale, 3 / scale, 0, Math.PI * 2);
+      context.fillStyle = color;
+      context.fill();
+
+      context.fillStyle = color;
+      context.fillText(`#${tag}`, tagX + 9 / scale, y + 13 / scale);
+      tagX += context.measureText(`#${tag}`).width + 16 / scale;
+    }
+  }
   context.restore();
 }

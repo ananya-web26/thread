@@ -1219,3 +1219,232 @@ select:focus-visible {
     width: 100%;
   }
 }
+
+:root {
+  --thread-bg: #0b0b10;
+  --thread-card: #14141c;
+  --thread-border: #25253a;
+  --thread-accent: #7dd3fc;
+  --accent: #a78bfa;
+  --thread-pink: #ff4fa3;
+  --thread-text: #f4f4fa;
+  --thread-muted: #8d8da6;
+}
+
+.new-note-button,
+.new-note-btn {
+  border-color: var(--accent);
+  color: #fff;
+  background: var(--accent);
+}
+
+.new-note-button:hover,
+.new-note-btn:hover {
+  background: #b69af7;
+}
+
+:root,
+body,
+.app-shell,
+.workspace,
+.auth-page {
+  color: var(--thread-text);
+  background: var(--thread-bg);
+}
+
+.sidebar,
+.topbar,
+.global-search,
+.logout-button,
+.graph-canvas,
+.graph-note-details,
+.note-card,
+.composer,
+.auth-card,
+.note-form input,
+.note-form textarea,
+.auth-form input {
+  border-color: var(--thread-border);
+  background: var(--thread-card);
+}
+
+.sidebar {
+  border-right-color: var(--thread-border);
+}
+
+.topbar {
+  border-bottom-color: var(--thread-border);
+  background: rgb(11 11 16 / 94%);
+}
+
+.brand,
+.brand-copy strong,
+.page-heading h1,
+.note-card h3,
+.graph-note-details h3,
+.link-form h3,
+.section-heading h2,
+.auth-card h1,
+.empty-state h2 {
+  color: var(--thread-text);
+}
+
+.brand-copy small,
+.sidebar-label,
+.nav-count,
+.tag-name,
+.user-email,
+.global-search,
+.global-search input::placeholder,
+.page-description,
+.graph-note-details p:not(.eyebrow),
+.graph-note-details > span,
+.state-message,
+.empty-state p,
+.note-content,
+.note-form label,
+.form-hint,
+.link-hint,
+.related-notes p,
+.section-heading p,
+.auth-description,
+.auth-form label,
+.auth-switch,
+.auth-note,
+.close-composer {
+  color: var(--thread-muted);
+}
+
+.brand-mark,
+.section-icon,
+.empty-state > span {
+  border-color: rgb(125 211 252 / 35%);
+  color: var(--thread-accent);
+  background: linear-gradient(145deg, rgb(125 211 252 / 15%), var(--thread-card));
+}
+
+.eyebrow,
+.clear-filter,
+.text-button,
+.auth-switch button {
+  color: var(--thread-accent);
+}
+
+.sidebar-nav button,
+.tag-nav button {
+  color: var(--thread-muted);
+}
+
+.sidebar-nav button:hover,
+.tag-nav button:hover,
+.link-option:hover,
+.logout-button:hover:not(:disabled),
+.close-composer:hover {
+  border-color: var(--thread-border);
+  color: var(--thread-text);
+  background: var(--thread-card);
+}
+
+.sidebar-nav button.is-active,
+.tag-nav button.is-active {
+  border-color: rgb(125 211 252 / 32%);
+  color: var(--thread-accent);
+  background: rgb(125 211 252 / 8%);
+}
+
+.sidebar-nav button.is-active > span:first-child,
+.sidebar-nav button.is-active .nav-count,
+.tag-nav button.is-active .nav-count {
+  color: var(--thread-accent);
+}
+
+.tag-nav button.is-active .tag-dot {
+  box-shadow: 0 0 10px rgb(125 211 252 / 48%);
+}
+
+.new-note-button,
+.form-footer button,
+.auth-submit {
+  border-color: var(--thread-accent);
+  color: #10140a;
+  background: var(--thread-accent);
+}
+
+.new-note-button:hover,
+.form-footer button:hover:not(:disabled),
+.auth-submit:hover:not(:disabled) {
+  background: #99dffd;
+}
+
+.logout-button,
+.close-composer,
+.note-actions,
+.note-form input,
+.note-form textarea,
+.auth-form input,
+.global-search,
+.view-switch {
+  border-color: var(--thread-border);
+}
+
+.view-switch button.is-active {
+  color: #10140a;
+  background: var(--thread-accent);
+}
+
+.active-filter {
+  border-color: rgb(125 211 252 / 28%);
+  color: var(--thread-muted);
+  background: rgb(125 211 252 / 7%);
+}
+
+.active-filter strong {
+  color: var(--thread-accent);
+}
+
+.note-card:hover,
+.graph-canvas,
+.composer,
+.auth-card {
+  border-color: var(--thread-border);
+}
+
+.note-card:hover {
+  border-color: rgb(125 211 252 / 42%);
+}
+
+.note-card-mark,
+.note-actions .text-button,
+.auth-switch button {
+  color: var(--thread-accent);
+}
+
+.delete-button {
+  color: var(--thread-pink);
+}
+
+.note-form input:focus,
+.note-form textarea:focus,
+.auth-form input:focus {
+  border-color: var(--thread-accent);
+  box-shadow: 0 0 0 3px rgb(125 211 252 / 12%);
+}
+
+.tag-list li,
+.related-notes li,
+.link-option,
+.logout-button {
+  background: var(--thread-card);
+}
+
+.link-option input,
+.view-switch,
+.modal-backdrop,
+.form-error,
+.state-error {
+  accent-color: var(--thread-accent);
+}
+
+.modal-backdrop {
+  background: rgb(11 11 16 / 82%);
+}

@@ -69,6 +69,21 @@ npm run lint
 
 Keep `.env` files local; do not commit them.
 
+## MongoDB Atlas setup
+
+Thread uses `MONGO_URI`, so its local MongoDB and Atlas MongoDB use the same application code.
+
+1. Create a free MongoDB Atlas account and organization/project.
+2. Create a cluster and database user.
+3. Allow network access from the server host. For setup and testing, use the deployment service’s network instructions or a temporary Atlas IP allow-list entry.
+4. Copy the **Drivers** connection string and replace the username, password, and database name:
+
+```text
+mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/thread
+```
+
+URL-encode any reserved characters in the database password. Do not paste this URI into source code or commit it.
+
 ## API
 
 All endpoints are under `/api`.

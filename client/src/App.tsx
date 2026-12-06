@@ -21,6 +21,7 @@ import {
 import { AuthScreen } from "./components/AuthScreen";
 import type { Note } from "./types/note";
 import type { AuthUser } from "./types/auth";
+import { getTagColor } from "./utils/tagColors";
 import "./App.css";
 
 const NoteGraph = lazy(() =>
@@ -359,7 +360,11 @@ function App() {
               aria-pressed={selectedTag === tag}
               onClick={() => setSelectedTag(tag)}
             >
-              <span className="tag-dot" aria-hidden="true" />
+              <span
+                className="tag-dot"
+                aria-hidden="true"
+                style={{ backgroundColor: getTagColor(tag) }}
+              />
               <span className="tag-name">{tag}</span>
               <span className="nav-count">
                 {notes.filter((note) => note.tags.includes(tag)).length}
@@ -609,7 +614,21 @@ function App() {
                           {note.content && <p className="note-content">{note.content}</p>}
                           {note.tags.length > 0 && (
                             <ul className="tag-list" aria-label="Tags">
-                              {note.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                              {note.tags.map((tag) => {
+                                const color = getTagColor(tag);
+                                return (
+                                  <li
+                                    key={tag}
+                                    style={{
+                                      borderColor: `${color}55`,
+                                      color,
+                                      backgroundColor: `${color}16`,
+                                    }}
+                                  >
+                                    {tag}
+                                  </li>
+                                );
+                              })}
                             </ul>
                           )}
                           {relatedNotes.length > 0 && (
