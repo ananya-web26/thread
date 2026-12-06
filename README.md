@@ -100,6 +100,7 @@ All endpoints are under `/api`.
 | POST | `/auth/login` | Sign in |
 | GET | `/auth/me` | Get the signed-in account |
 | POST | `/auth/logout` | Sign out |
+| PATCH | `/auth/password` | Change password while signed in |
 | GET | `/health` | Check server health |
 | GET | `/notes` | List your notes; optional `?tag=tag-name` filter |
 | GET | `/notes/:id` | Get one of your notes |

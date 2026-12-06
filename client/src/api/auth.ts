@@ -32,6 +32,13 @@ export async function logout(): Promise<void> {
   await api.post("/auth/logout");
 }
 
+export async function changePassword(
+  currentPassword: string,
+  newPassword: string
+): Promise<void> {
+  await api.patch("/auth/password", { currentPassword, newPassword });
+}
+
 export function getApiErrorMessage(error: unknown, fallback: string): string {
   if (
     axios.isAxiosError<{ message?: unknown }>(error) &&

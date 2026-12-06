@@ -19,6 +19,7 @@ import {
   logout,
 } from "./api/auth";
 import { AuthScreen } from "./components/AuthScreen";
+import { ChangePasswordDialog } from "./components/ChangePasswordDialog";
 import type { Note } from "./types/note";
 import type { AuthUser } from "./types/auth";
 import { getTagColor } from "./utils/tagColors";
@@ -60,6 +61,7 @@ function App() {
   const [notesView, setNotesView] = useState<"list" | "graph">("graph");
   const [selectedGraphNoteId, setSelectedGraphNoteId] = useState<string | null>(null);
   const [showComposer, setShowComposer] = useState(false);
+  const [showPasswordDialog, setShowPasswordDialog] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
   const availableTags = useMemo(
@@ -413,6 +415,13 @@ function App() {
             <button
               className="logout-button"
               type="button"
+              onClick={() => setShowPasswordDialog(true)}
+            >
+              Change password
+            </button>
+            <button
+              className="logout-button"
+              type="button"
               onClick={handleLogout}
               disabled={signingOut}
             >
@@ -746,6 +755,9 @@ function App() {
             </form>
           </section>
         </div>
+      )}
+      {showPasswordDialog && (
+        <ChangePasswordDialog onClose={() => setShowPasswordDialog(false)} />
       )}
     </div>
   );

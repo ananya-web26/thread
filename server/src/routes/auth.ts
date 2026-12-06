@@ -150,4 +150,75 @@ router.post("/logout", requireAuth, async (req, res) => {
   res.status(204).send();
 });
 
+router.patch("/password", authRateLimit, requireAuth, async (req, res) => {
+  if (!req.authUserId) {
+    return res.status(401).json({ message: "Authentication required" });
+  }
+
+  const currentPassword =
+    typeof req.body?.currentPassword === "string" ? req.body.currentPassword : "";
+  const newPassword =
+    typeof req.body?.newPassword === "string" ? req.body.newPassword : "";
+
+  if (!currentPassword) {
+    return res.status(400).json({ message: "Enter your current password." });
+  }
+  if (
+    Buffer.byteLength(newPassword, "utf8") < 8 ||
+    Buffer.byteLength(newPassword, "utf8") > passwordByteLimit
+  ) {
+    return res.status(400).json({
+      message: "New password must be at least 8 characters and no more than 72 bytes.",
+    });
+  }
+
+  try {
+    const user = await User.findById(req.authUserId).select("+passwordHash");
+    if (!user) {
+      clearSessionCookie(res);
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    const currentPasswordMatches = await bcrypt.compare(
+      currentPassword,
+      user.passwordHash
+    );
+    if (!currentPasswordMatches) {
+      return res.status(400).json({ message: "Current password is incorrect." });
+    }
+
+    if (await bcrypt.compare(newPassword, user.passwordHash)) {
+      return res.status(400).json({
+        message: "Choose a new password different from your current password.",
+      });
+    }
+
+    const passwordHash = await bcrypt.hash(newPassword, 12);
+    const nextSessionVersion = user.sessionVersion + 1;
+    const update = await User.updateOne(
+      {
+        _id: user._id,
+        passwordHash: user.passwordHash,
+        sessionVersion: user.sessionVersion,
+      },
+      {
+        $set: { passwordHash },
+        $inc: { sessionVersion: 1 },
+      }
+    );
+
+    if (update.modifiedCount !== 1) {
+      return res.status(409).json({
+        message: "Your account changed while updating the password. Please try again.",
+      });
+    }
+
+    setSessionCookie(res, user._id.toString(), nextSessionVersion);
+    res.json({ message: "Password updated successfully." });
+  } catch (error) {
+    console.error("Could not change password:", error);
+    res.status(500).json({ message: "Could not change your password. Please try again." });
+  }
+});
+
 export default router;
