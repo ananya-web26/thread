@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://thread-api-go8a.onrender.com/api/$1"
+    }
+  ]
+}

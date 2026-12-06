@@ -84,6 +84,12 @@ mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/thread
 
 URL-encode any reserved characters in the database password. Do not paste this URI into source code or commit it.
 
+## Deployment environment variables
+
+For the Vercel client, set `VITE_API_URL` to `/api`. The Vercel rewrite in `client/vercel.json` forwards API requests to the Render server, keeping the session cookie on the client’s origin.
+
+For the Render server, set `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET` (at least 32 bytes), and `CLIENT_URL` to the deployed Vercel site URL. Render provides `PORT` automatically.
+
 ## API
 
 All endpoints are under `/api`.
