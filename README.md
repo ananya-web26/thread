@@ -4,24 +4,6 @@ Thread is a personal knowledge garden for saving notes, organizing them with tag
 
 **Live demo:** [thread-ten-vert.vercel.app](https://thread-ten-vert.vercel.app)
 
-## Screenshots
-
-### Sign in
-
-![Sign in page](docs/screenshots/sign-in.png)
-
-### Knowledge graph
-
-Explore the connections between your notes as an interactive graph.
-
-![Knowledge graph view](docs/screenshots/graph.png)
-
-### All notes
-
-Browse, search, edit, tag, and link your notes in list view.
-
-![All notes list view](docs/screenshots/notes-list.png)
-
 ## Features
 
 - Private accounts with email and password
