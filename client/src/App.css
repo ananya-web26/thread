@@ -1221,14 +1221,16 @@ select:focus-visible {
 }
 
 :root {
-  --thread-bg: #0b0b10;
-  --thread-card: #14141c;
-  --thread-border: #25253a;
-  --thread-accent: #7dd3fc;
+  --thread-bg: #0b0a1c;
+  --thread-card: #15142b;
+  --thread-border: #2a2850;
+  --thread-accent: #9a8cff;
   --accent: #a78bfa;
-  --thread-pink: #ff4fa3;
-  --thread-text: #f4f4fa;
-  --thread-muted: #8d8da6;
+  --thread-pink: #ff64c8;
+  --thread-text: #f7f5ff;
+  --thread-muted: #a3a0c4;
+  color: var(--thread-text);
+  background: var(--thread-bg);
 }
 
 .new-note-button,
@@ -1447,4 +1449,290 @@ body,
 
 .modal-backdrop {
   background: rgb(11 11 16 / 82%);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-color: var(--thread-accent);
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 68% 7%, rgb(91 67 210 / 16%), transparent 34rem),
+    var(--thread-bg);
+}
+
+.sidebar {
+  background:
+    linear-gradient(180deg, rgb(29 24 65 / 34%), transparent 36%),
+    #100f23;
+}
+
+.brand-mark {
+  border-color: rgb(154 140 255 / 48%);
+  color: #d3cbff;
+  background: linear-gradient(145deg, #423783, #211d48);
+  box-shadow: 0 0 28px rgb(131 105 255 / 18%);
+}
+
+.sidebar-divider,
+.sidebar-footer,
+.topbar {
+  border-color: var(--thread-border);
+}
+
+.topbar {
+  background: rgb(11 10 28 / 82%);
+  backdrop-filter: blur(18px);
+}
+
+.global-search {
+  border-color: #302d57;
+  background: rgb(21 20 43 / 82%);
+}
+
+.global-search:focus-within {
+  border-color: rgb(154 140 255 / 70%);
+  box-shadow: 0 0 0 3px rgb(154 140 255 / 12%);
+}
+
+.new-note-button,
+.form-footer button,
+.auth-submit {
+  border-color: #b7aaff;
+  color: #fff;
+  background: linear-gradient(135deg, #8b78f6, #a56df0);
+  box-shadow: 0 8px 24px rgb(132 102 241 / 24%);
+}
+
+.new-note-button:hover,
+.form-footer button:hover:not(:disabled),
+.auth-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a293ff, #bd83ff);
+  box-shadow: 0 10px 28px rgb(132 102 241 / 34%);
+}
+
+.logout-button {
+  border-color: #302d57;
+  color: #cfcaed;
+  background: #17162f;
+}
+
+.logout-button:hover:not(:disabled) {
+  border-color: #7060bb;
+  color: #fff;
+  background: #211e43;
+}
+
+.workspace-content {
+  position: relative;
+}
+
+.page-heading {
+  position: relative;
+  isolation: isolate;
+  min-height: 194px;
+  align-items: flex-end;
+  overflow: hidden;
+  margin: 0 0 24px;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid rgb(133 115 240 / 30%);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 78% 16%, rgb(255 100 200 / 20%), transparent 19rem),
+    radial-gradient(ellipse at 86% 104%, rgb(80 105 255 / 34%), transparent 26rem),
+    linear-gradient(112deg, #211b4c 0%, #21184a 43%, #30206a 100%);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 24%), inset 0 1px rgb(255 255 255 / 7%);
+}
+
+.page-heading::after {
+  position: absolute;
+  z-index: -1;
+  top: -154px;
+  right: -74px;
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgb(218 210 255 / 16%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 39%, rgb(218 210 255 / 8%) 39.3% 39.7%, transparent 40%),
+    radial-gradient(circle at 50% 50%, transparent 0 61%, rgb(218 210 255 / 12%) 61.2% 61.6%, transparent 62%);
+  box-shadow: 0 0 75px rgb(166 137 255 / 18%);
+  content: "";
+  pointer-events: none;
+}
+
+.page-heading > div {
+  position: relative;
+  z-index: 1;
+}
+
+.page-heading .eyebrow {
+  color: #c4b8ff;
+}
+
+.page-heading h1 {
+  max-width: 700px;
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.page-heading .page-description {
+  max-width: 460px;
+  color: #d0cbed;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.heading-tools {
+  position: relative;
+  z-index: 1;
+  padding: 8px;
+  border: 1px solid rgb(232 227 255 / 16%);
+  border-radius: 12px;
+  background: rgb(13 11 36 / 40%);
+  backdrop-filter: blur(14px);
+}
+
+.visible-count,
+.visible-count strong {
+  color: #eeeaff;
+}
+
+.view-switch {
+  border-color: rgb(232 227 255 / 18%);
+  background: rgb(13 11 36 / 48%);
+}
+
+.view-switch button {
+  color: #c4c0df;
+}
+
+.view-switch button.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, #7968df, #a568dc);
+  box-shadow: 0 2px 12px rgb(143 111 244 / 38%);
+}
+
+.sidebar-nav button.is-active,
+.tag-nav button.is-active {
+  border-color: rgb(154 140 255 / 32%);
+  color: #c7bcff;
+  background: linear-gradient(100deg, rgb(124 101 227 / 20%), rgb(255 100 200 / 7%));
+}
+
+.sidebar-nav button.is-active > span:first-child,
+.sidebar-nav button.is-active .nav-count,
+.tag-nav button.is-active .nav-count {
+  color: #c7bcff;
+}
+
+.tag-nav button.is-active .tag-dot {
+  box-shadow: 0 0 10px rgb(154 140 255 / 60%);
+}
+
+.graph-canvas {
+  border-color: #302d57;
+  border-radius: 16px;
+  background: #100f23;
+  box-shadow: 0 22px 65px rgb(0 0 0 / 25%), 0 0 55px rgb(96 75 200 / 8%);
+}
+
+.graph-note-details,
+.note-card,
+.composer,
+.auth-card {
+  border-color: #302d57;
+  background: linear-gradient(145deg, #18172f, #131225);
+  box-shadow: 0 16px 46px rgb(0 0 0 / 18%);
+}
+
+.note-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.note-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #9a8cff, #ff64c8);
+  content: "";
+  opacity: 0.72;
+}
+
+.note-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(154 140 255 / 55%);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 28%), 0 0 28px rgb(111 87 218 / 12%);
+}
+
+.note-card-mark {
+  color: #c1b5ff;
+}
+
+.note-form input,
+.note-form textarea,
+.auth-form input {
+  border-color: #36325f;
+  background: #100f23;
+}
+
+.note-form input:focus,
+.note-form textarea:focus,
+.auth-form input:focus {
+  border-color: var(--thread-accent);
+  box-shadow: 0 0 0 3px rgb(154 140 255 / 14%);
+}
+
+.empty-state {
+  border-color: #46406f;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgb(132 102 241 / 10%), transparent 24rem),
+    rgb(21 20 43 / 60%);
+}
+
+.empty-state > span,
+.section-icon {
+  border-color: rgb(154 140 255 / 42%);
+  color: #d2caff;
+  background: linear-gradient(145deg, #342c69, #1a1835);
+}
+
+.auth-page {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgb(105 76 225 / 24%), transparent 32rem),
+    radial-gradient(ellipse at 82% 76%, rgb(255 77 191 / 10%), transparent 24rem),
+    var(--thread-bg);
+}
+
+.auth-card {
+  border-radius: 18px;
+  box-shadow: 0 28px 90px rgb(0 0 0 / 38%), 0 0 55px rgb(110 86 220 / 12%);
+}
+
+.modal-backdrop {
+  background: rgb(7 6 20 / 78%);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 760px) {
+  .page-heading {
+    min-height: 0;
+    align-items: flex-start;
+    padding: 25px;
+    border-radius: 16px;
+  }
+
+  .heading-tools {
+    width: 100%;
+  }
 }

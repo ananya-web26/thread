@@ -48,7 +48,7 @@ export function NoteGraph({
         <ForceGraph2D
           ref={graphRef}
           graphData={graphData}
-          backgroundColor="#0b0b10"
+          backgroundColor="#100f23"
           nodeCanvasObjectMode={() => "replace"}
           nodeCanvasObject={(node, context, globalScale) => {
             if (node.x === undefined || node.y === undefined) return;
@@ -76,7 +76,7 @@ export function NoteGraph({
           }}
           nodeLabel={(node) => node.title}
           nodeRelSize={5}
-          linkColor={() => "rgba(125, 211, 252, 0.48)"}
+          linkColor={() => "rgba(154, 140, 255, 0.62)"}
           linkWidth={1.25}
           cooldownTicks={100}
           onEngineStop={() => graphRef.current?.zoomToFit(500, 140)}
@@ -121,15 +121,16 @@ function drawNoteNode(
 
   context.save();
   context.beginPath();
-  context.roundRect(left, top, width, height, radius);  context.fillStyle = selected ? "#1d2115" : "#14141c";;
+  context.roundRect(left, top, width, height, radius);
+  context.fillStyle = selected ? "#302660" : "#18172f";
   context.fill();
-  context.strokeStyle = selected ? "#c6ff3d" : "#25253a";
+  context.strokeStyle = selected ? "#b6a8ff" : "#383361";
   context.lineWidth = (selected ? 1.5 : 1) / scale;
   context.stroke();
   context.beginPath();
   context.moveTo(left + radius, top + 1 / scale);
   context.lineTo(left + radius, top + height - 1 / scale);
-  context.strokeStyle = selected ? "#c6ff3d" : "#ff4fa3";
+  context.strokeStyle = selected ? "#ff79d2" : "#7664d9";
   context.lineWidth = 2 / scale;
   context.stroke();
 
